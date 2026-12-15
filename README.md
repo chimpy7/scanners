@@ -38,3 +38,7 @@ Job searches send the query to JobTech, not your CV. This app has no user authen
 ## Development
 
 Run `npm run check` for lint and type checks and `npm run build` for a production build. See [app context](APP_CONTEXT.md) for design decisions.
+
+Run `npx playwright install chromium firefox` once, then `npm run test:ui` for browser checks. The suite starts the local app (or uses one already running), supplies sample API responses, and leaves saved CVs and jobs untouched. It checks eight window sizes from 320px to 1920px, short landscape windows, text overflow, dialog focus and scrolling, source filters, draft persistence, empty/offline/error states, and form submissions. Screenshots are saved under `test-results/`. These UI checks do not validate live JobTech or Ollama responses.
+
+The dashboard uses separate search and results components, with shared score, skill-tag, and native dialog components in `src/app/_components/`. Colors, spacing, responsive layouts, and visible keyboard focus are defined in `src/styles/globals.css`; scores keep the same presentation in the results and job details.

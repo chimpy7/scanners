@@ -7,6 +7,7 @@ import {
   Check,
 } from "lucide-react";
 import type { Job } from "../jobs";
+import { Score, SkillTags } from "./ui";
 
 export type Draft = { text: string; loading?: boolean; error?: string };
 type Drafts = Record<string, Draft>;
@@ -15,12 +16,14 @@ const views = ["Match", "Job description", "Cover letter"] as const;
 export function JobDetails({
   job,
   cv,
+  model,
   drafts,
   setDrafts,
   draftKey,
 }: {
   job: Job;
   cv: string;
+  model: boolean;
   drafts: Drafts;
   setDrafts: Dispatch<SetStateAction<Drafts>>;
   draftKey: string;
@@ -65,7 +68,7 @@ export function JobDetails({
   const count = (job.matched?.length ?? 0) + (job.gaps?.length ?? 0);
   return (
     <>
-      <div className="jobViews">
+      <div className="job-views" role="group" aria-label="Job details view">
         {views.map((name) => (
           <button
             key={name}
@@ -76,21 +79,19 @@ export function JobDetails({
           </button>
         ))}
       </div>
-      <div key={view} className="jobContent">
+      <div
+        key={view}
+        className="job-content"
+        role="region"
+        aria-label={view}
+        tabIndex={0}
+      >
         {view === "Match" && (
           <>
             <div className="metrics">
               <div>
                 Skill match
-                <b>
-                  {job.skills != null
-                    ? job.skills + "/10"
-                    : job.estimate !== undefined
-                      ? "~" + job.estimate + "/10"
-                      : job.reason
-                        ? "Unknown"
-                        : "Pending"}
-                </b>
+                <Score value={job.skills} estimate={job.estimate} />
                 <small>
                   {job.estimate !== undefined
                     ? "Keyword estimate"
@@ -104,13 +105,7 @@ export function JobDetails({
               </div>
               <div>
                 Seniority
-                <b>
-                  {job.seniority != null
-                    ? job.seniority + "/10"
-                    : job.reason
-                      ? "Unknown"
-                      : "Pending"}
-                </b>
+                <Score value={job.seniority} />
                 <small>
                   {job.seniority === null
                     ? "Level not specified"
@@ -122,27 +117,29 @@ export function JobDetails({
             <div>
               {job.reason ??
                 (cv
-                  ? "Waiting for local analysis…"
+                  ? model
+                    ? "Waiting for local analysis…"
+                    : "Connect local AI to analyze this match."
                   : "Upload your CV to see your match.")}
             </div>
             {job.matched && (
               <>
                 <h3>Matching skills</h3>
-                <div className="skillTags">
-                  {job.matched.length
-                    ? job.matched.map((s) => <span key={s}>{s}</span>)
-                    : "None identified"}
-                </div>
+                <SkillTags
+                  skills={job.matched}
+                  tone="match"
+                  empty="None identified"
+                />
               </>
             )}
             {job.gaps && (
               <>
                 <h3>Not shown in your CV</h3>
-                <div className="skillTags gaps">
-                  {job.gaps.length
-                    ? job.gaps.map((s) => <span key={s}>{s}</span>)
-                    : "No gaps identified"}
-                </div>
+                <SkillTags
+                  skills={job.gaps}
+                  tone="gap"
+                  empty="No gaps identified"
+                />
               </>
             )}
           </>
@@ -196,16 +193,26 @@ export function JobDetails({
                 ? "Ollama is writing your letter locally…"
                 : "Edits stay here until you refresh the page."}
             </small>
-            {draft.error && <aside role="alert">{draft.error}</aside>}
+            {!model && cv && (
+              <p className="inline-error">
+                Connect local AI to generate a letter. You can still write your
+                own draft.
+              </p>
+            )}
+            {draft.error && (
+              <p className="inline-error" role="alert">
+                {draft.error}
+              </p>
+            )}
           </>
         )}
       </div>
-      <footer>
+      <footer className="dialog-footer">
         {view === "Cover letter" ? (
           <>
             <button
-              className="secondary"
-              disabled={!cv || draft.loading}
+              className="button secondary"
+              disabled={!cv || !model || draft.loading}
               onClick={() => void generate()}
             >
               <RefreshCw />
@@ -216,6 +223,7 @@ export function JobDetails({
                   : "Generate letter"}
             </button>
             <button
+              className="button"
               disabled={!draft.text.trim() || draft.loading}
               onClick={() => void copy()}
             >
@@ -230,7 +238,7 @@ export function JobDetails({
                 View listing <ArrowUpRight />
               </a>
             )}
-            <button onClick={() => setView("Cover letter")}>
+            <button className="button" onClick={() => setView("Cover letter")}>
               <FilePenLine />
               Write cover letter
             </button>
