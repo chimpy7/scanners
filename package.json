@@ -1,0 +1,7 @@
+{
+  "name": "scanners-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "node scanners/dev.cjs"
+  }
+}

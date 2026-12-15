@@ -1,0 +1,475 @@
+﻿* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f8fc;
+  color: #15223c;
+  font:
+    15px/1.5 "Segoe UI",
+    sans-serif;
+}
+header,
+.controls,
+.results,
+dialog {
+  background: white;
+  border: 1px solid #dfe5ef;
+}
+nav,
+main {
+  width: min(1090px, 93%);
+  margin: auto;
+}
+nav,
+section,
+strong,
+small,
+label,
+button,
+p {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+nav,
+section {
+  justify-content: space-between;
+}
+nav {
+  height: 74px;
+}
+strong {
+  font-size: 22px;
+  letter-spacing: -0.8px;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+strong svg,
+.radar {
+  background: #2454d8;
+  color: white;
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+}
+small,
+p,
+.row span {
+  color: #596a84;
+}
+i {
+  background: #aaa;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.online {
+  background: #12a275;
+}
+main {
+  padding: 42px 0;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 34px;
+  letter-spacing: -1.3px;
+}
+p {
+  font-size: 14px;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  border: 1px solid #d7dfeb;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+  min-width: 0;
+}
+button {
+  background: #2454d8;
+  color: white;
+  border-color: transparent;
+  font-weight: 600;
+  cursor: pointer;
+  justify-content: center;
+}
+button:hover {
+  filter: brightness(0.94);
+}
+button:disabled {
+  opacity: 0.55;
+}
+.controls,
+.results {
+  border-radius: 15px;
+  overflow: hidden;
+}
+.controls {
+  display: grid;
+  grid-template-columns: 35% 65%;
+  margin: 28px 0;
+}
+.controls > *,
+dialog {
+  padding: 25px;
+}
+.controls form {
+  border-left: 1px solid #e1e6ef;
+}
+label {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+label svg {
+  color: #2454d8;
+}
+.secondary {
+  background: white;
+  color: #254479;
+  border-color: #d7dfeb;
+}
+.controls .secondary,
+input,
+textarea {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+textarea {
+  white-space: pre-wrap;
+  height: 240px;
+  margin: 20px 0;
+}
+.controls button {
+  white-space: nowrap;
+}
+.controls p {
+  margin-top: 10px;
+  font-size: 13px;
+}
+.controls p svg {
+  width: 15px;
+}
+.tabs {
+  justify-content: flex-start;
+  overflow: auto;
+  margin-bottom: 14px;
+}
+.tabs button,
+.row {
+  background: none;
+  color: #596a84;
+  white-space: nowrap;
+}
+.tabs [aria-pressed="true"],
+.rating {
+  color: #214fc7;
+  background: #e6edff;
+}
+.tabs span {
+  font-size: 12px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 5% 39% 23% 14% 15% 4%;
+  gap: 0;
+  text-align: left;
+  width: 100%;
+  padding: 18px 22px;
+  color: inherit;
+  font-weight: 400;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid #e5eaf2;
+  font-size: 14px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.row:hover,
+.headings {
+  background: #fafbfe;
+}
+.headings {
+  font-weight: 600;
+  font-size: 13px;
+}
+.rating {
+  padding: 5px 9px;
+  border-radius: 6px;
+}
+article {
+  text-align: center;
+  padding: 56px 18px;
+}
+article p {
+  display: block;
+  margin-top: 6px;
+}
+.radar {
+  margin: 0 auto 15px;
+  width: 58px;
+  height: 58px;
+  background: #edf3ff;
+  color: #2454d8;
+  border-radius: 50%;
+  padding: 13px;
+}
+.radar svg {
+  width: 32px;
+  height: 32px;
+}
+h2 {
+  font-size: 20px;
+}
+dialog {
+  position: fixed;
+  bottom: auto;
+  margin: 0 auto;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(580px, 94%);
+  max-height: 85vh;
+  overflow: auto;
+  border-radius: 16px;
+  box-shadow: 0 16px 55px #10214222;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #10214266;
+}
+.profile {
+  background: white;
+  border: 1px solid #dfe5ef;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+.profile strong {
+  font-size: 16px;
+  letter-spacing: normal;
+}
+.profile div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.profile span {
+  color: #214fc7;
+  background: #e6edff;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 14px;
+}
+aside {
+  color: #983727;
+  margin: 15px 0;
+}
+a {
+  display: block;
+  margin-top: 20px;
+}
+@media (max-width: 750px) {
+  .controls {
+    display: block;
+  }
+  .controls > * {
+    padding: 15px;
+  }
+  .row {
+    grid-template-columns: 7% 48% 21% 24%;
+    padding: 14px 8px;
+    font-size: 12px;
+  }
+  .row > :nth-child(3),
+  .row svg {
+    display: none;
+  }
+  button,
+  input {
+    font-size: 13px;
+    padding: 10px;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  main {
+    padding-top: 22px;
+  }
+  .tabs {
+    gap: 0;
+  }
+  .tabs button {
+    padding: 7px;
+  }
+  p {
+    font-size: 12px;
+  }
+}
+.jobDialog[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(760px, 95vw);
+  max-height: 90dvh;
+  overflow: hidden;
+  padding: 0;
+  --pad: clamp(16px, 4vw, 30px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.jobDialog .dialogTitle {
+  padding: 22px var(--pad) 14px;
+  align-items: flex-start;
+}
+.dialogTitle h2 {
+  line-height: 1.28;
+  letter-spacing: -0.4px;
+  font-size: 23px;
+}
+.dialogTitle p {
+  margin-top: 5px;
+}
+.dialogTitle button {
+  flex: none;
+  padding: 8px;
+}
+.jobViews,
+.jobDialog footer {
+  display: flex;
+  gap: 18px;
+  padding: 0 var(--pad);
+  border-bottom: 1px solid #dfe5ef;
+}
+.jobViews button {
+  background: white;
+  border-radius: 0;
+  color: #586985;
+  padding: 11px 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  font-size: 14px;
+}
+.jobViews button[aria-pressed="true"] {
+  color: #204edb;
+  border-color: #204edb;
+}
+.jobContent {
+  padding: 22px var(--pad) 28px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #394b65;
+  line-height: 1.7;
+  min-height: 0;
+}
+.jobContent h3 {
+  margin: 21px 0 6px;
+  font-size: 16px;
+  color: #15223c;
+}
+.jobContent h3:first-child {
+  margin-top: 0;
+}
+.jobContent p {
+  display: block;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.metrics > div {
+  background: #f1f5ff;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  color: #304775;
+  font-size: 14px;
+}
+.metrics b {
+  display: block;
+  font-size: 24px;
+  color: #204edb;
+  line-height: 1.4;
+}
+.metrics small {
+  font-weight: 400;
+}
+.skillTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.skillTags span {
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 7px;
+  padding: 4px 10px;
+  background: #e6f7f0;
+  color: #126447;
+}
+.gaps span {
+  background: #fff3e1;
+  color: #885013;
+}
+.jobDialog footer {
+  border-top: 1px solid #dfe5ef;
+  border-bottom: none;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px var(--pad);
+  gap: 8px;
+}
+.jobDialog footer button:last-child {
+  margin-left: auto;
+}
+.jobDialog footer a {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  text-decoration: none;
+  color: #214fc7;
+  font-weight: 600;
+}
+.jobContent .letter {
+  display: block;
+  min-height: 220px;
+  height: 36dvh;
+  line-height: 1.65;
+  margin: 15px 0 8px;
+  resize: vertical;
+}
+@media (max-width: 520px) {
+  .metrics > div {
+    padding: 10px;
+  }
+  .jobViews {
+    gap: 12px;
+  }
+  .jobViews button,
+  .jobDialog footer a {
+    font-size: 12px;
+  }
+  .dialogTitle h2 {
+    font-size: 18px;
+  }
+  .jobDialog footer button {
+    padding: 10px 7px;
+  }
+  .jobDialog footer svg {
+    display: none;
+  }
+}
