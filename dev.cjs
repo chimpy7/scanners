@@ -1,4 +1,4 @@
-// Keep the app's relative database path identical from either working directory.
+// Resolve the local database relative to the project root.
 process.chdir(__dirname);
 const cli = require.resolve("next/dist/bin/next");
 process.argv = [process.execPath, cli, "dev", "-H", "127.0.0.1", "-p", "3000"];
